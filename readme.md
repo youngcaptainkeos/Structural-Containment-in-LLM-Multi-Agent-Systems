@@ -2,26 +2,26 @@
 
 Official implementation, experimental artifacts, and formal verification accompanying the paper:
 
-> **Structural Containment in LLM Multi-Agent Systems: Detection Is Behavioral. Containment Is Structural**
+> **Security Through Structural Containment of Compromised Agents in LLM Multi-Agent Systems: Detection Is Behavioral; Containment Is Structural.**
 
 ---
 
-# Overview
+## Overview
 
-Large Language Model (LLM) Multi-Agent Systems (MAS) increasingly coordinate enterprise workflows through dynamic communication between specialized agents. While existing approaches primarily focus on detecting compromised agents through behavioral monitoring, this repository investigates a complementary question:
+Large Language Model (LLM) Multi-Agent Systems (MAS) increasingly coordinate enterprise workflows through dynamic communication between specialized agents. Existing approaches primarily focus on detecting compromised agents through behavioral monitoring. This repository addresses the complementary question:
 
 > **How can compromise propagation be structurally contained once malicious behavior has already been detected?**
 
 This repository implements the **Runtime Feedback Vertex Set (Runtime FVS)** containment framework, a graph-theoretic approach that computes containment actions directly from the runtime communication topology rather than relying on behavioral heuristics.
 
-The repository contains both
+The repository contains:
 
-- the complete empirical evaluation framework,
-- and the formal TLA+ verification of the Runtime FVS protocol.
+- the complete empirical evaluation framework, and
+- the formal TLA+ verification of the Runtime FVS protocol.
 
 ---
 
-# Repository Contents
+## Repository Contents
 
 ```
 .
@@ -30,44 +30,41 @@ The repository contains both
 │   ├── enterprise_topology.py
 │   ├── enterprise_prompts.py
 │   ├── fvs_analysis.py
+│   ├── requirements.txt
 │   ├── datasets/
-│   └── experiment sample data/
+│   └── precomputed_results/
 │
 ├── tla/
 │   ├── specs/
-│   │     RuntimeFVS.tla
-│   │     RuntimeFVS.cfg
-│   │     run_tlc_experiments.py
-│   │
+│   │   ├── RuntimeFVS.tla
+│   │   ├── RuntimeFVS.cfg
+│   │   └── run_tlc_experiments.py
 │   ├── results/
-│   │     formal_verification_results.csv
-│   │     formal_verification_summary.md
-│   │
+│   │   ├── formal_verification_results.csv
+│   │   └── formal_verification_summary.md
 │   └── README.md
 │
 ├── paper/
+│   └── (camera-ready PDF added upon acceptance)
 │
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
 ---
 
-# Repository Components
+## Repository Components
 
-## 1. Empirical Runtime Containment Framework
+### 1. Empirical Runtime Containment Framework
 
-Directory
+Directory: `langgraph-fvs-test/`
 
-```
-langgraph-fvs-test/
-```
+This component implements the complete enterprise simulator used throughout the paper. The simulator constructs dynamic runtime trust graphs from enterprise workflows, injects compromise into runtime agents, executes multiple containment strategies, and evaluates containment effectiveness under identical experimental conditions.
 
-This component implements the complete enterprise simulator used throughout the paper.
-
-The simulator constructs dynamic runtime trust graphs from enterprise workflows, injects compromise into runtime agents, executes multiple containment strategies, and evaluates containment effectiveness under identical experimental conditions.
-
-Major capabilities include
+Major capabilities:
 
 - Dynamic runtime trust graph generation
 - Enterprise workflow simulation
@@ -77,68 +74,48 @@ Major capabilities include
 - Statistical evaluation
 - Publication-quality visualization generation
 
----
+### 2. Formal Verification
 
-## 2. Formal Verification
+Directory: `tla/`
 
-Directory
-
-```
-tla/
-```
-
-The repository also contains a complete formal specification of the Runtime FVS protocol using **TLA+** and the **TLC Model Checker**.
-
-The specification models the protocol independently from the simulator implementation and exhaustively verifies protocol correctness across representative runtime trust graph topologies.
+A complete formal specification of the Runtime FVS protocol using **TLA+** and the **TLC Model Checker**. The specification models the protocol independently from the simulator implementation and exhaustively verifies protocol correctness across representative runtime trust graph topologies.
 
 The verified protocol consists of five stages:
 
 ```
-Build
-   ↓
-Propagate
-   ↓
-Contain
-   ↓
-Verify
-   ↓
-Finished
+Build → Propagate → Contain → Verify → Finished
 ```
 
-Safety and temporal properties including containment, termination, runtime cycle breaking, and boundary isolation are exhaustively model checked.
+Safety and temporal properties — including containment, termination, runtime cycle breaking, and boundary isolation — are exhaustively model-checked.
 
 ---
 
-# Runtime FVS Pipeline
-
-The overall containment workflow implemented by this repository is
+## Runtime FVS Pipeline
 
 ```
 Enterprise Workflow
-          │
-          ▼
+        │
+        ▼
 Runtime Trust Graph Construction
-          │
-          ▼
+        │
+        ▼
 Strongly Connected Component Detection
-          │
-          ▼
+        │
+        ▼
 Runtime Feedback Vertex Set Computation
-          │
-          ▼
+        │
+        ▼
 Selective Runtime Revocation
-          │
-          ▼
+        │
+        ▼
 Compromise Containment Evaluation
 ```
 
 ---
 
-# Experimental Evaluation
+## Experimental Evaluation
 
-The empirical evaluation compares Runtime FVS against multiple containment baselines.
-
-The implemented baselines include
+The empirical evaluation compares Runtime FVS against multiple containment baselines:
 
 - No Containment
 - Random Revocation
@@ -148,30 +125,26 @@ The implemented baselines include
 - Supervisor Only
 - Department Isolation
 - Static FVS
-- Oracle (Perfect Detection)
+- Oracle (Perfect Detection / Immediate Source Revocation)
 - Runtime FVS (proposed)
 
-The evaluation reports
+Reported metrics:
 
 - Containment Ratio
 - Compromise Footprint
 - Propagation Depth
 - Revocation Cost
-- Runtime
-- Message Reduction
+- Computational Runtime
+- Communication Message Reduction
 - Pareto Trade-off Analysis
 - SCC Structural Analysis
-- Statistical Significance
-- Confidence Intervals
-- Effect Sizes
+- Statistical Significance, Confidence Intervals, Effect Sizes
 
 ---
 
-# Formal Verification
+## Formal Verification
 
-The TLA+ specification verifies representative Runtime FVS protocol configurations.
-
-Verified protocol properties include
+The TLA+ specification verifies representative Runtime FVS protocol configurations. Verified properties:
 
 - Type Safety
 - Runtime FVS Correctness
@@ -184,104 +157,98 @@ Verified protocol properties include
 - Phase Ordering
 - Monotonic Compromise Propagation
 
-Verification is performed over multiple representative enterprise trust graph topologies of increasing structural complexity.
+Verification is performed over multiple representative enterprise trust graph topologies of increasing structural complexity (see `tla/results/formal_verification_summary.md` for the full topology-by-topology breakdown).
 
 ---
-## Docker
 
-Build:
+## Pre-computed Results
 
+`langgraph-fvs-test/precomputed_results/` contains the output of a full evaluation run, saved so results can be inspected without re-running the simulation.
+
+This is the complete 2,000-run evaluation (10 workflow families × 10 containment policies, seed `42`) that the paper's tables and figures are drawn from — specifically Table IX and Figs. 1–10. Re-running `experiment_runner.py` with the same seed will reproduce these results exactly.
+
+If you just want to inspect results, use this directory directly. If you want to verify reproducibility, delete or ignore it and follow the steps in [Running the Empirical Evaluation Manually](#running-the-empirical-evaluation-manually).
+
+---
+
+## Requirements
+
+- Python 3.10+
+- Java 11+ (for TLC model checking)
+- ~2 GB free disk for datasets and generated figures
+- No GPU required
+
+---
+
+## Quick Start (Docker)
+
+```bash
 docker build -t structural-containment-llm-mas .
-
-Run:
-
 docker run --rm structural-containment-llm-mas
+```
+
+This runs the full empirical pipeline end-to-end inside a reproducible container and is the recommended path for artifact evaluation.
 
 ---
-# Running the Empirical Evaluation manually
 
-
-Install dependencies
+## Running the Empirical Evaluation Manually
 
 ```bash
 pip install -r langgraph-fvs-test/requirements.txt
-```
-
-Execute the simulator
-
-```bash
 cd langgraph-fvs-test
-
 python experiment_runner.py
 ```
 
-Experimental outputs include
+Outputs:
 
 - CSV summaries
 - Statistical reports
-- Publication-ready figures
+- Publication-ready figures (matching Figs. 1–10 in the paper)
 - Significance analyses
 
 ---
 
-# Running the Formal Verification
-
-Navigate to
+## Running the Formal Verification
 
 ```bash
 cd tla/specs
-```
-
-Run automated verification
-
-```bash
 python run_tlc_experiments.py
 ```
 
-or execute TLC manually
+or run TLC manually:
 
 ```bash
 java -cp tla2tools.jar tlc2.TLC RuntimeFVS.tla
 ```
 
-Generated outputs include
+Generated outputs:
 
 ```
 formal_verification_results.csv
-
 formal_verification_summary.md
 ```
 
 ---
 
-# Reproducing the Paper
+## Reproducing the Paper
 
-The repository reproduces both the empirical and formal verification components presented in the accompanying paper.
-
-To reproduce the complete artifact:
-
-1. Execute the empirical simulator.
+1. Execute the empirical simulator (`langgraph-fvs-test/experiment_runner.py`).
 2. Generate experimental figures and statistical analyses.
-3. Execute the TLA+ verification suite.
-4. Compare the generated outputs with the paper's reported tables and figures.
+3. Execute the TLA+ verification suite (`tla/specs/run_tlc_experiments.py`).
+4. Compare generated outputs against the paper's reported tables (Tables VI, IX) and figures (Figs. 1–10).
+
+All experiments use fixed random seed `42` for full reproducibility. See [Pre-computed Results](#pre-computed-results) if you'd rather inspect saved output than regenerate it.
 
 ---
 
-# Citation
+## Citation
 
-If you use this repository in academic work, please cite:
+A full citation block will be added upon publication. For now, please reference the paper by title:
 
-```
-@article{runtimefvs2026,
-  title={Structural Containment in LLM Multi-Agent Systems: Detection Is Behavioral. Containment Is Structural.},
-  author={Shashank Keshava Murthy, Sumukh Shandilya, Supreeth K},
-  journal={Under Review},
-  year={2026}
-}
-```
+> *Security Through Structural Containment of Compromised Agents in LLM Multi-Agent Systems: Detection Is Behavioral; Containment Is Structural.* Under review, IEEE TDSC, 2026.
 
 ---
 
-# License
+## License
 
-This repository is released under the MIT License.
+This repository is released under the MIT License. See `LICENSE` for details.
