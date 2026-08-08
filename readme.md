@@ -2,7 +2,7 @@
 
 Official implementation, experimental artifacts, and formal verification accompanying the paper:
 
-> **Structural Containment for Security in LLM Multi Agent Sustem: Detection Is Behavioral; Containment Is Structural.**
+> **Structural Containment for Security in LLM Multi Agent System: Detection Is Behavioral; Containment Is Structural.**
 
 ---
 
