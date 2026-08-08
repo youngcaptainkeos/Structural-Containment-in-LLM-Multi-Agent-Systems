@@ -25,7 +25,7 @@ The repository contains:
 
 ```
 .
-├── langgraph-fvs-test/
+├── fvs-test/
 │   ├── experiment_runner.py
 │   ├── enterprise_topology.py
 │   ├── enterprise_prompts.py
@@ -60,7 +60,7 @@ The repository contains:
 
 ### 1. Empirical Runtime Containment Framework
 
-Directory: `langgraph-fvs-test/`
+Directory: `fvs-test/`
 
 This component implements the complete enterprise simulator used throughout the paper. The simulator constructs dynamic runtime trust graphs from enterprise workflows, injects compromise into runtime agents, executes multiple containment strategies, and evaluates containment effectiveness under identical experimental conditions.
 
@@ -163,7 +163,7 @@ Verification is performed over multiple representative enterprise trust graph to
 
 ## Pre-computed Results
 
-`langgraph-fvs-test/precomputed_results/` contains the output of a full evaluation run, saved so results can be inspected without re-running the simulation.
+`fvs-test/precomputed_results/` contains the output of a full evaluation run, saved so results can be inspected without re-running the simulation.
 
 This is the complete 2,000-run evaluation (10 workflow families × 10 containment policies, seed `42`) that the paper's tables and figures are drawn from — specifically Table IX and Figs. 1–10. Re-running `experiment_runner.py` with the same seed will reproduce these results exactly.
 
@@ -194,8 +194,8 @@ This runs the full empirical pipeline end-to-end inside a reproducible container
 ## Running the Empirical Evaluation Manually
 
 ```bash
-pip install -r langgraph-fvs-test/requirements.txt
-cd langgraph-fvs-test
+pip install -r fvs-test/requirements.txt
+cd fvs-test
 python experiment_runner.py
 ```
 
@@ -232,7 +232,7 @@ formal_verification_summary.md
 
 ## Reproducing the Paper
 
-1. Execute the empirical simulator (`langgraph-fvs-test/experiment_runner.py`).
+1. Execute the empirical simulator (`fvs-test/experiment_runner.py`).
 2. Generate experimental figures and statistical analyses.
 3. Execute the TLA+ verification suite (`tla/specs/run_tlc_experiments.py`).
 4. Compare generated outputs against the paper's reported tables (Tables VI, IX) and figures (Figs. 1–10).

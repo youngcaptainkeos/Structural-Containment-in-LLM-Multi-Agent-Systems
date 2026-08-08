@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 os.environ.setdefault(
-    "MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "langgraph-fvs-matplotlib")
+    "MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "fvs-matplotlib")
 )
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
