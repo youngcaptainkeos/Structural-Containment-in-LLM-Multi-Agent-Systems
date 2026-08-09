@@ -165,7 +165,7 @@ Verification is performed over multiple representative enterprise trust graph to
 
 `fvs-test/precomputed_results/` contains the output of a full evaluation run, saved so results can be inspected without re-running the simulation.
 
-This is the complete 2,000-run evaluation (10 workflow families × 10 containment policies, seed `42`) that the paper's tables and figures are drawn from — specifically Table IX and Figs. 1–10. Re-running `experiment_runner.py` with the same seed will reproduce these results exactly.
+This is the complete 2,000-run evaluation (10 workflow families × 10 containment policies, seed `42`) that the paper's tables and figures are drawn from — specifically Table 9 and Figs. 1–10. Re-running `experiment_runner.py` with the same seed will reproduce these results exactly.
 
 If you just want to inspect results, use this directory directly. If you want to verify reproducibility, delete or ignore it and follow the steps in [Running the Empirical Evaluation Manually](#running-the-empirical-evaluation-manually).
 
@@ -235,7 +235,7 @@ formal_verification_summary.md
 1. Execute the empirical simulator (`fvs-test/experiment_runner.py`).
 2. Generate experimental figures and statistical analyses.
 3. Execute the TLA+ verification suite (`tla/specs/run_tlc_experiments.py`).
-4. Compare generated outputs against the paper's reported tables (Tables VI, IX) and figures (Figs. 1–10).
+4. Compare generated outputs against the paper's reported tables (Tables 6, 9) and figures (Figs. 1–10).
 
 All experiments use fixed random seed `42` for full reproducibility. See [Pre-computed Results](#pre-computed-results) if you'd rather inspect saved output than regenerate it.
 
@@ -245,7 +245,7 @@ All experiments use fixed random seed `42` for full reproducibility. See [Pre-co
 
 A full citation block will be added upon publication. For now, please reference the paper by title:
 
-> *Security Through Structural Containment of Compromised Agents in LLM Multi-Agent Systems: Detection Is Behavioral; Containment Is Structural.* Under review, IEEE TDSC, 2026.
+> *Structural Containment for Security in LLM Multi-Agent Systems: Detection Is Behavioral; Containment Is Structural.* Under review, ACM ASIACCS, 2027.
 
 ---
 
