@@ -245,7 +245,7 @@ All experiments use fixed random seed `42` for full reproducibility. See [Pre-co
 
 A full citation block will be added upon publication. For now, please reference the paper by title:
 
-> *Security Through Structural Containment of Compromised Agents in LLM Multi-Agent Systems: Detection Is Behavioral; Containment Is Structural.* Under review, IEEE TDSC, 2026.
+> *Structural Containment for Security in LLM Multi-Agent Systems: Detection Is Behavioral; Containment Is Structural.* Under review, ACM ASIACCS, 2027.
 
 ---
 
